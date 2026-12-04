@@ -468,7 +468,10 @@ export class Ui {
   }
 
   showMuted(muted) {
-    $('btn-mute').textContent = muted ? '🔇' : '🔊';
+    const b = $('btn-mute');
+    b.textContent = muted ? '🔇' : '🔊';
+    b.title = muted ? 'Activar sonido (M)' : 'Silenciar (M)';
+    b.setAttribute('aria-pressed', muted ? 'true' : 'false');
     $('set-mute').checked = !!muted;
   }
 
