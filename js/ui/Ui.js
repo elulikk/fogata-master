@@ -726,6 +726,7 @@ export class Ui {
     if (v.levelOn) this.updateLevel(v);
 
     $('matches-val').textContent = v.matches;
+    $('matches-lbl').textContent = v.matches === 1 ? 'fósforo' : 'fósforos';
     $('matches').classList.toggle('empty', v.matches === 0);
 
     this.updateForecast(v);

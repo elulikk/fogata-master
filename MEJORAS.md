@@ -2,3 +2,4 @@
 
 - 2026-12-03: el calor actual se muestra en el título de la pestaña (🔥 1.2K · Fogata Master), para seguir la partida desde otra pestaña sin volver al juego.
 - 2026-12-04: el botón de sonido ahora dice qué va a hacer ("Activar sonido" / "Silenciar") y expone aria-pressed, en vez de un tooltip fijo que no cambiaba con el estado.
+- 2026-12-05: el contador de fósforos del HUD usa singular cuando queda uno ("1 fósforo"), en vez de "1 fósforos".
