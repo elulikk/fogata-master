@@ -1567,3 +1567,7 @@ kbd {
   backdrop-filter: none;
   background: rgba(8, 5, 3, 0.82);
 }
+
+/* Ayuda de atajos del menú: solo tiene sentido con teclado. */
+.menu-box .keys-help { font-size: 13px; margin: 8px 0; }
+#ui.small .keys-help { display: none; }
