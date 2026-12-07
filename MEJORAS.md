@@ -4,3 +4,4 @@
 - 2026-12-04: el botón de sonido ahora dice qué va a hacer ("Activar sonido" / "Silenciar") y expone aria-pressed, en vez de un tooltip fijo que no cambiaba con el estado.
 - 2026-12-05: el contador de fósforos del HUD usa singular cuando queda uno ("1 fósforo"), en vez de "1 fósforos".
 - 2026-12-06: el menú de Ajustes lista los atajos de teclado (B, S, C, A, M, Esc), que antes no se podían descubrir; se oculta en pantallas chicas/touch.
+- 2026-12-07: el botón ✕ de los paneles (tienda, construir, cenizas) ahora tiene tooltip "Cerrar (Esc)", coherente con los demás botones que muestran su atajo.
