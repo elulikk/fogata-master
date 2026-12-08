@@ -5,3 +5,4 @@
 - 2026-12-05: el contador de fósforos del HUD usa singular cuando queda uno ("1 fósforo"), en vez de "1 fósforos".
 - 2026-12-06: el menú de Ajustes lista los atajos de teclado (B, S, C, A, M, Esc), que antes no se podían descubrir; se oculta en pantallas chicas/touch.
 - 2026-12-07: el botón ✕ de los paneles (tienda, construir, cenizas) ahora tiene tooltip "Cerrar (Esc)", coherente con los demás botones que muestran su atajo.
+- 2026-12-08: la pantalla "Créditos" pasa a ser "Acerca de" (también accesible desde la pausa), con la versión (v1.1.0), el crédito a Tiniebla Studio y un changelog desplegable de novedades (js/data/changelog.js), para cumplir la regla de que todas las apps tengan acerca de, estudio y changelog.

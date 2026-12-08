@@ -2,6 +2,8 @@
 // Todo pasa por los handlers que ya existen en la escena (export / import / reset / pause):
 // una ranura es un guardado exportado (base64) en su propia clave de localStorage.
 
+import { APP_VERSION, CHANGELOG } from '../data/changelog.js';
+
 const KEY = 'fogata-master-save-v1'; // partida activa y autoguardado (la escribe GameState)
 const PREV = 'fogata-master-prev';   // copia de seguridad de lo que se pisó por última vez
 const SLOTS = [1, 2, 3];
@@ -206,7 +208,7 @@ export class MainMenu {
         ${this.btn('new', has ? 'Partida nueva' : 'Jugar', { primary: !has })}
         ${this.btn('load', 'Cargar')}
         ${this.btn('settings', 'Ajustes')}
-        ${this.btn('credits', 'Créditos')}
+        ${this.btn('credits', 'Acerca de')}
       </div>`;
   }
 
@@ -218,6 +220,7 @@ export class MainMenu {
         ${this.btn('load', 'Cargar')}
         ${this.btn('howto', 'Cómo jugar')}
         ${this.btn('settings', 'Ajustes')}
+        ${this.btn('credits', 'Acerca de')}
         ${this.btn('title', 'Volver al título')}
       </div>`;
   }
@@ -273,9 +276,14 @@ export class MainMenu {
   }
 
   screen_credits() {
-    return `<h2 id="mm-title">Créditos</h2>
-      <p class="mm-credits">Fogata Master es un juego de fogatas hecho con Phaser 3.<br>
-      Las texturas, el fuego y el sonido se generan por código.<br>Gracias por quedarte un rato al calor. 🔥</p>
+    const log = CHANGELOG.map((r) => `<li><b>v${r.v}</b> <span class="when">${r.date}</span>
+        <ul>${r.items.map((t) => `<li>${t}</li>`).join('')}</ul></li>`).join('');
+    return `<h2 id="mm-title">Acerca de</h2>
+      <p class="mm-credits">Fogata Master <span class="mm-ver">v${APP_VERSION}</span><br>
+      Un juego de <b>Tiniebla Studio</b> · San Martín de los Andes, Argentina.<br>
+      Hecho con Phaser 3: las texturas, el fuego y el sonido se generan por código.<br>
+      Gracias por quedarte un rato al calor. 🔥</p>
+      <details class="mm-changelog"><summary>📜 Novedades</summary><ul>${log}</ul></details>
       <div class="menu-row">${this.btn('back', 'Volver', { primary: true })}</div>`;
   }
 
