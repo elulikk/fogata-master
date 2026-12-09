@@ -702,8 +702,8 @@ export class Ui {
   update(v) {
     const calorEl = $('calor-val');
     calorEl.textContent = fmt(v.calor);
-    // El calor también en el título de la pestaña, para seguir la partida desde otra pestaña.
-    const title = `🔥 ${calorEl.textContent} · Fogata Master`;
+    // El calor también en el título de la pestaña (💨 si la fogata no rinde), para seguir la partida desde otra pestaña.
+    const title = `${v.rate > 0 ? '🔥' : '💨'} ${calorEl.textContent} · Fogata Master`;
     if (document.title !== title) document.title = title;
     if (v.calor > this.lastCalor + 0.5 && v.bump) {
       const c = calorEl.parentElement;

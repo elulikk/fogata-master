@@ -4,7 +4,7 @@ export const APP_VERSION = '1.1.0';
 export const CHANGELOG = [
   { v: '1.1.0', date: '2026-12-08', items: [
     'Pantalla "Acerca de" con la versión y las novedades.',
-    'El calor se ve en el título de la pestaña.',
+    'El calor se ve en el título de la pestaña (💨 si la fogata no rinde).',
     'El menú de ajustes lista los atajos de teclado.',
     'Tooltips más claros en sonido y en el cierre de los paneles.',
   ] },
