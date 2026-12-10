@@ -119,6 +119,16 @@ export class FireAudio {
 
   getVolume() { return this.volume; }
 
+  // Pestaña oculta: se suspende el audio para que la fogata no siga crepitando de fondo.
+  setHidden(hidden) {
+    if (!this.ctx) return;
+    if (hidden) {
+      if (this.ctx.state === 'running') this.ctx.suspend();
+    } else if (this.ctx.state === 'suspended') {
+      this.ctx.resume();
+    }
+  }
+
   setMuted(m) {
     this.muted = !!m;
     if (this.ctx) this.master.gain.setTargetAtTime(this.muted ? 0 : this.volume, this.ctx.currentTime, 0.05);

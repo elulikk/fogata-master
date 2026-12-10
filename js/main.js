@@ -37,6 +37,7 @@ const save = () => state.save();
 window.addEventListener('beforeunload', save);
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) save();
+  audio.setHidden?.(document.hidden);
 });
 
 const config = {

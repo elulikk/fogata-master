@@ -1,7 +1,10 @@
 // Novedades que se muestran en "Acerca de". La primera entrada es la versión actual.
-export const APP_VERSION = '1.1.0';
+export const APP_VERSION = '1.1.1';
 
 export const CHANGELOG = [
+  { v: '1.1.1', date: '2026-12-10', items: [
+    'El sonido se silencia solo cuando cambiás de pestaña y vuelve al regresar.',
+  ] },
   { v: '1.1.0', date: '2026-12-08', items: [
     'Pantalla "Acerca de" con la versión y las novedades.',
     'El calor se ve en el título de la pestaña (💨 si la fogata no rinde).',
