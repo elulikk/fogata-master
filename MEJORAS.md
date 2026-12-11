@@ -8,3 +8,4 @@
 - 2026-12-08: la pantalla "Créditos" pasa a ser "Acerca de" (también accesible desde la pausa), con la versión (v1.1.0), el crédito a Tiniebla Studio y un changelog desplegable de novedades (js/data/changelog.js), para cumplir la regla de que todas las apps tengan acerca de, estudio y changelog.
 - 2026-12-09: el título de la pestaña muestra 💨 en vez de 🔥 cuando la fogata no está dando calor, para enterarse desde otra pestaña de que hay que volver a prenderla.
 - 2026-12-10: el audio se suspende cuando la pestaña queda oculta y se reanuda al volver (v1.1.1), para que la fogata no siga sonando de fondo mientras se trabaja en otra pestaña.
+- 2026-12-11: el botón "Acerca de" muestra una etiqueta NUEVO (y "Novedades de la vX") cuando la versión cambió desde la última vez que el jugador lo abrió, y al entrar el changelog arranca desplegado (v1.1.2). Así las novedades se descubren sin tener que ir a buscarlas; a un jugador nuevo no se le marca.

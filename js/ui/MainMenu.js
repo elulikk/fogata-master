@@ -7,6 +7,7 @@ import { APP_VERSION, CHANGELOG } from '../data/changelog.js';
 const KEY = 'fogata-master-save-v1'; // partida activa y autoguardado (la escribe GameState)
 const PREV = 'fogata-master-prev';   // copia de seguridad de lo que se pisó por última vez
 const SLOTS = [1, 2, 3];
+const SEEN = 'fogata-master-seen-version'; // última versión cuyas novedades vio el jugador
 const slotKey = (n) => `fogata-master-slot-${n}`;
 const $ = (id) => document.getElementById(id);
 
@@ -191,6 +192,21 @@ export class MainMenu {
     b?.focus?.({ preventScroll: true });
   }
 
+  // Hay novedades sin ver: la versión cambió desde la última vez que se abrió "Acerca de".
+  // Un jugador nuevo (sin partida) no tiene nada que "ponerse al día", así que no se le marca.
+  hasNews() {
+    const seen = store.get(SEEN);
+    if (seen === APP_VERSION) return false;
+    if (!seen && !this.hasSave()) { store.set(SEEN, APP_VERSION); return false; }
+    return true;
+  }
+
+  aboutBtn() {
+    return this.hasNews()
+      ? this.btn('credits', '<span>Acerca de <span class="mm-new" title="Hay novedades">Nuevo</span></span>', { sub: `Novedades de la v${APP_VERSION}` })
+      : this.btn('credits', 'Acerca de');
+  }
+
   btn(act, label, { sub = '', primary = false, cls = '', arg = '', disabled = false } = {}) {
     return `<button class="act mm-btn ${cls}" data-act="${act}" ${arg !== '' ? `data-arg="${arg}"` : ''} ${primary ? 'data-primary' : ''} ${disabled ? 'disabled' : ''}>
       <span class="lbl">${label}${sub ? `<small>${sub}</small>` : ''}</span></button>`;
@@ -208,7 +224,7 @@ export class MainMenu {
         ${this.btn('new', has ? 'Partida nueva' : 'Jugar', { primary: !has })}
         ${this.btn('load', 'Cargar')}
         ${this.btn('settings', 'Ajustes')}
-        ${this.btn('credits', 'Acerca de')}
+        ${this.aboutBtn()}
       </div>`;
   }
 
@@ -220,7 +236,7 @@ export class MainMenu {
         ${this.btn('load', 'Cargar')}
         ${this.btn('howto', 'Cómo jugar')}
         ${this.btn('settings', 'Ajustes')}
-        ${this.btn('credits', 'Acerca de')}
+        ${this.aboutBtn()}
         ${this.btn('title', 'Volver al título')}
       </div>`;
   }
@@ -276,6 +292,8 @@ export class MainMenu {
   }
 
   screen_credits() {
+    const fresh = this.hasNews(); // si había novedades sin ver, el changelog arranca abierto
+    store.set(SEEN, APP_VERSION);
     const log = CHANGELOG.map((r) => `<li><b>v${r.v}</b> <span class="when">${r.date}</span>
         <ul>${r.items.map((t) => `<li>${t}</li>`).join('')}</ul></li>`).join('');
     return `<h2 id="mm-title">Acerca de</h2>
@@ -283,7 +301,7 @@ export class MainMenu {
       Un juego de <b>Tiniebla Studio</b> · San Martín de los Andes, Argentina.<br>
       Hecho con Phaser 3: las texturas, el fuego y el sonido se generan por código.<br>
       Gracias por quedarte un rato al calor. 🔥</p>
-      <details class="mm-changelog"><summary>📜 Novedades</summary><ul>${log}</ul></details>
+      <details class="mm-changelog"${fresh ? ' open' : ''}><summary>📜 Novedades</summary><ul>${log}</ul></details>
       <div class="menu-row">${this.btn('back', 'Volver', { primary: true })}</div>`;
   }
 

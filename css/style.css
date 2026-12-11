@@ -1373,6 +1373,11 @@ kbd {
 .mm-note { margin: 0 0 10px; font-size: 14px; }
 .mm-credits { line-height: 1.6; }
 .mm-ver { font-size: 13px; color: var(--muted); }
+.mm-new {
+  display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px;
+  background: #ff8a3d; color: #2a1206; font-size: 11px; font-weight: 700;
+  letter-spacing: .03em; text-transform: uppercase; vertical-align: middle;
+}
 .mm-changelog { margin: 6px 0 10px; text-align: left; }
 .mm-changelog summary { cursor: pointer; font-size: 16px; padding: 6px 0; }
 .mm-changelog > ul { list-style: none; margin: 0; padding: 0; max-height: 36vh; overflow-y: auto; }
