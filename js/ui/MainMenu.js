@@ -283,7 +283,7 @@ export class MainMenu {
         <li><b>Consumo:</b> a la mitad, un tronco se vuelve leña y la leña se vuelve rama, y bajan de lugar. Las ramas terminan en ceniza.</li>
         <li><b>Maderas:</b> pasá el mouse por la pila para ver cómo rinde cada especie.</li>
         <li><b>Noche:</b> mantené el calor/s por encima de la meta hasta el amanecer.</li>
-        <li><b>Atajos:</b> S tienda · C construir · B bosque · M sonido · Esc pausa.</li>
+        <li><b>Atajos:</b> S tienda · C construir · B bosque · M sonido · F pantalla completa · Esc pausa.</li>
       </ul>
       <div class="menu-row">
         ${this.btn('retut', 'Ver la guía paso a paso', { cls: 'ghost' })}

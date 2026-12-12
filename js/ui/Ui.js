@@ -224,6 +224,12 @@ export class Ui {
       this.setReduceMotion(e.target.checked);
       this.handlers.motion?.(e.target.checked);
     });
+    // Pantalla completa: solo si el navegador la permite (iPhone no). No se guarda: pide un gesto.
+    if (!document.fullscreenEnabled) $('row-fullscreen').classList.add('hidden');
+    $('set-fullscreen').addEventListener('change', () => this.toggleFullscreen());
+    document.addEventListener('fullscreenchange', () => {
+      $('set-fullscreen').checked = !!document.fullscreenElement;
+    });
     $('btn-export').addEventListener('click', () => this.exportSave());
     $('btn-import').addEventListener('click', () => $('file-import').click());
     $('file-import').addEventListener('change', (e) => {
@@ -231,6 +237,17 @@ export class Ui {
       e.target.value = '';
       if (!file) return;
       file.text().then((text) => this.importSave(text)).catch(() => this.toast('No se pudo leer el archivo.', 'bad'));
+    });
+  }
+
+  toggleFullscreen() {
+    if (!document.fullscreenEnabled) return;
+    const done = document.fullscreenElement
+      ? document.exitFullscreen()
+      : document.documentElement.requestFullscreen({ navigationUI: 'hide' });
+    Promise.resolve(done).catch(() => {
+      $('set-fullscreen').checked = !!document.fullscreenElement;
+      this.toast('No se pudo cambiar a pantalla completa.', 'bad');
     });
   }
 
@@ -282,6 +299,7 @@ export class Ui {
       else if (key === 'c') open('construir');
       else if (key === 'a') open('cenizas');
       else if (key === 'm') $('btn-mute').click();
+      else if (key === 'f') this.toggleFullscreen();
       else if (key === 'b') {
         const b = $('btn-forest');
         if (!b.classList.contains('hidden') && !b.disabled) b.click();

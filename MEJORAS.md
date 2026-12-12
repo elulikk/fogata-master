@@ -9,3 +9,4 @@
 - 2026-12-09: el título de la pestaña muestra 💨 en vez de 🔥 cuando la fogata no está dando calor, para enterarse desde otra pestaña de que hay que volver a prenderla.
 - 2026-12-10: el audio se suspende cuando la pestaña queda oculta y se reanuda al volver (v1.1.1), para que la fogata no siga sonando de fondo mientras se trabaja en otra pestaña.
 - 2026-12-11: el botón "Acerca de" muestra una etiqueta NUEVO (y "Novedades de la vX") cuando la versión cambió desde la última vez que el jugador lo abrió, y al entrar el changelog arranca desplegado (v1.1.2). Así las novedades se descubren sin tener que ir a buscarlas; a un jugador nuevo no se le marca.
+- 2026-12-12: opción "Pantalla completa" en Ajustes y atajo F (v1.1.3), listado en los atajos y en el changelog. El juego no tenía forma de ocupar toda la pantalla, lo que más se nota en celulares Android y en notebooks; la fila se oculta donde el navegador no lo permite (iPhone).

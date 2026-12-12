@@ -1,7 +1,10 @@
 // Novedades que se muestran en "Acerca de". La primera entrada es la versión actual.
-export const APP_VERSION = '1.1.2';
+export const APP_VERSION = '1.1.3';
 
 export const CHANGELOG = [
+  { v: '1.1.3', date: '2026-12-12', items: [
+    'Pantalla completa desde Ajustes o con la tecla F.',
+  ] },
   { v: '1.1.2', date: '2026-12-11', items: [
     'Cuando hay una versión nueva, "Acerca de" muestra la etiqueta NUEVO y abre las novedades.',
   ] },
