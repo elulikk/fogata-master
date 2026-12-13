@@ -1,7 +1,10 @@
 // Novedades que se muestran en "Acerca de". La primera entrada es la versión actual.
-export const APP_VERSION = '1.1.3';
+export const APP_VERSION = '1.1.4';
 
 export const CHANGELOG = [
+  { v: '1.1.4', date: '2026-12-13', items: [
+    'En la tienda y en construir, lo que falta de calor dice también cuánto tiempo es al ritmo actual (⏳ ~40 s).',
+  ] },
   { v: '1.1.3', date: '2026-12-12', items: [
     'Pantalla completa desde Ajustes o con la tecla F.',
   ] },

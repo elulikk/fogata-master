@@ -18,6 +18,18 @@ export function fmt(n) {
 
 const num = (x) => typeof x === 'number' && Number.isFinite(x);
 
+// Tiempo aproximado y corto: "~40 s", "~3 min", "~1 h 20 min". '' si no tiene sentido.
+function fmtWait(sec) {
+  if (!num(sec) || sec <= 0) return '';
+  if (Math.ceil(sec) < 60) return `~${Math.ceil(sec)} s`;
+  const min = Math.ceil(sec / 60);
+  if (min < 60) return `~${min} min`;
+  const h = Math.floor(min / 60);
+  if (h >= 24) return '';
+  const m = min % 60;
+  return m ? `~${h} h ${m} min` : `~${h} h`;
+}
+
 const RARITY = {
   comun: 'Común',
   rara: 'Rara',
@@ -1042,7 +1054,9 @@ export class Ui {
       if (need.tronco > 0) short.push(`${need.tronco} 🪵`);
       if (need.ceniza > 0) short.push(`${fmt(need.ceniza)} 🪦`);
       const nd = row.querySelector('.need');
-      const text = short.length ? `faltan ${short.join(' / ')}` : '';
+      // Con calor entrando, cuánto falta al ritmo actual (solo para el calor: la leña no se estima).
+      const wait = need.calor > 0 && this.lastRate > 0.05 ? fmtWait(need.calor / this.lastRate) : '';
+      const text = short.length ? `faltan ${short.join(' / ')}${wait ? ` · ⏳ ${wait}` : ''}` : '';
       if (nd.textContent !== text) nd.textContent = text;
       nd.classList.toggle('hidden', !text);
       row.querySelector('.c-calor')?.classList.toggle('short', need.calor > 0);
