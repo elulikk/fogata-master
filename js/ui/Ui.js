@@ -775,7 +775,27 @@ export class Ui {
     }
 
     this.renderHelpers(v.helpers || []);
+    this.updateBuyable();
     if (this.panelTab) this.renderPanel();
+  }
+
+  // Punto en Tienda / Construir cuando hay algo que ya se puede comprar (sin abrir el panel para fijarse).
+  updateBuyable() {
+    const now = performance.now();
+    if (now - (this.buyableAt || 0) < 500) return;
+    this.buyableAt = now;
+    for (const tab of ['tienda', 'construir']) {
+      const btn = $(TABS[tab].btn);
+      if (btn.classList.contains('hidden')) continue;
+      const items = this.handlers.items?.(tab) || [];
+      const n = items.filter((i) => i.affordable && !i.maxed && !i.blocked).length;
+      if (btn.classList.contains('can-buy') === n > 0 && btn.dataset.buyable === String(n)) continue;
+      btn.dataset.buyable = String(n);
+      btn.classList.toggle('can-buy', n > 0);
+      const key = tab === 'tienda' ? 'S' : 'C';
+      const base = tab === 'tienda' ? 'Tienda' : 'Construir';
+      btn.title = n > 0 ? `${base} (${key}) · ${n === 1 ? 'hay 1 cosa' : `hay ${n} cosas`} para comprar` : `${base} (${key})`;
+    }
   }
 
   // rateInfo: texto, o { text, mult, lines: [..] }. Todo opcional.
@@ -1216,7 +1236,7 @@ export class Ui {
     for (const id of ['hud-calor', 'level', 'forecast', 'night', 'btn-forest', 'btn-shop', 'btn-build', 'btn-ashes', 'panel', 'modal', 'summary', 'away']) {
       $(id).classList.add('hidden');
     }
-    for (const id of ['btn-shop', 'btn-build', 'btn-ashes']) $(id).classList.remove('new');
+    for (const id of ['btn-shop', 'btn-build', 'btn-ashes']) { $(id).classList.remove('new', 'can-buy'); delete $(id).dataset.buyable; }
     this.shown.clear();
     this.panelTab = null;
     this.barHold = false;

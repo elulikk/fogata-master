@@ -359,6 +359,26 @@ button {
   padding: 1px 5px;
 }
 
+/* Hay algo que ya se puede comprar: puntito encendido a la izquierda (el "nuevo" va a la derecha). */
+.act.can-buy::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffd36b;
+  box-shadow: 0 0 6px 2px rgba(255, 180, 60, 0.75);
+  animation: buyable-glow 1.6s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes buyable-glow {
+  50% { opacity: 0.45; box-shadow: 0 0 2px 1px rgba(255, 180, 60, 0.4); }
+}
+
 /* --- Ayudantes trabajando --- */
 #helpers {
   position: absolute;
@@ -983,6 +1003,7 @@ kbd {
 @media (prefers-reduced-motion: reduce) {
   .item button.affordable,
   .act.new::after,
+  .act.can-buy::before,
   #night.cold,
   #forecast.active {
     animation: none;
