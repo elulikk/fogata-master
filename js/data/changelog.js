@@ -1,7 +1,10 @@
 // Novedades que se muestran en "Acerca de". La primera entrada es la versión actual.
-export const APP_VERSION = '1.1.5';
+export const APP_VERSION = '1.1.6';
 
 export const CHANGELOG = [
+  { v: '1.1.6', date: '2026-12-15', items: [
+    'Las partidas guardadas dicen hace cuánto se guardaron ("hace 5 min", "ayer 21:40"); la fecha exacta queda al pasar el mouse.',
+  ] },
   { v: '1.1.5', date: '2026-12-14', items: [
     'Los botones de la tienda y de construir se encienden con un punto cuando ya podés comprar algo.',
   ] },

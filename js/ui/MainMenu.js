@@ -27,6 +27,23 @@ function fmtDate(ts) {
   } catch { return ''; }
 }
 
+// "hace 5 min", "ayer 21:40"... más fácil de leer que una fecha suelta. La fecha exacta queda en el tooltip.
+function fmtAgo(ts, now = Date.now()) {
+  if (!num(ts) || !ts) return '';
+  const s = Math.max(0, (now - ts) / 1000);
+  if (s < 60) return 'recién';
+  if (s < 3600) return `hace ${Math.floor(s / 60)} min`;
+  if (s < 6 * 3600) return `hace ${Math.floor(s / 3600)} h`;
+  const d = new Date(ts), today = new Date(now);
+  const days = Math.round((new Date(today.toDateString()) - new Date(d.toDateString())) / 864e5);
+  let hm = '';
+  try { hm = d.toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' }); } catch { /* nada */ }
+  if (days === 0) return `hoy ${hm}`;
+  if (days === 1) return `ayer ${hm}`;
+  if (days < 7) return `hace ${days} días`;
+  return fmtDate(ts);
+}
+
 // Resumen corto de un guardado (objeto de datos de GameState).
 function infoOf(d) {
   if (!d || typeof d !== 'object') return null;
@@ -215,8 +232,8 @@ export class MainMenu {
   screen_title() {
     const auto = this.entries()[0];
     const has = this.hasSave() && auto.info;
-    const when = has && auto.info.savedAt ? fmtDate(auto.info.savedAt) : '';
-    const sub = has ? `${infoText(auto.info)}${when ? ` · ${when}` : ''}` : '';
+    const when = has && auto.info.savedAt ? fmtAgo(auto.info.savedAt) : '';
+    const sub = has ? `${infoText(auto.info)}${when ? ` · <span title="${fmtDate(auto.info.savedAt)}">${when}</span>` : ''}` : '';
     return `<div class="mm-logo"><div class="mm-flame" aria-hidden="true">🔥</div>
         <h1 id="mm-title">Fogata Master</h1><p>Prendé, cuidá y hacé crecer tu fogata</p></div>
       <div class="mm-btns">
@@ -243,8 +260,8 @@ export class MainMenu {
 
   row(e, kind) {
     const i = e.info;
-    const when = i && i.savedAt ? fmtDate(i.savedAt) : '';
-    const info = i ? `${infoText(i)}${when ? `<span class="when">${when}</span>` : ''}` : '<span class="empty">Vacía</span>';
+    const when = i && i.savedAt ? fmtAgo(i.savedAt) : '';
+    const info = i ? `${infoText(i)}${when ? `<span class="when" title="${fmtDate(i.savedAt)}">${when}</span>` : ''}` : '<span class="empty">Vacía</span>';
     const isSlot = typeof e.id === 'number';
     let buttons;
     if (kind === 'save') {
